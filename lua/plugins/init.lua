@@ -52,8 +52,8 @@ return {
   },
 
   {
-    "yamatsum/nvim-cursorline",
-    event = { "BufReadPost", "BufNewFile" },
+    "ya2s/nvim-cursorline",
+    lazy = false,
     config = function()
       require("nvim-cursorline").setup(require "configs.cursorline")
     end,
@@ -250,8 +250,22 @@ return {
     "folke/flash.nvim",
     event = "VeryLazy",
     keys = {
-      { "s", mode = { "n", "x", "o" }, function() require("flash").jump() end, desc = "flash jump" },
-      { "S", mode = { "n", "x", "o" }, function() require("flash").treesitter() end, desc = "flash treesitter" },
+      {
+        "s",
+        mode = { "n", "x", "o" },
+        function()
+          require("flash").jump()
+        end,
+        desc = "flash jump",
+      },
+      {
+        "S",
+        mode = { "n", "x", "o" },
+        function()
+          require("flash").treesitter()
+        end,
+        desc = "flash treesitter",
+      },
     },
   },
 }

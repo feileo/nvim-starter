@@ -5,7 +5,10 @@ local create_autocmd = vim.api.nvim_create_autocmd
 -- Restore cursor position
 create_autocmd("BufReadPost", {
   pattern = "*",
-  callback = function()
+  callback = function(args)
+    -- bufload() 后台加载时也会触发 BufReadPost，但 buffer 不在当前窗口，
+    -- 此时不应恢复光标（否则会干扰 Lspsaga 等 LSP 跳转）
+    if vim.api.nvim_win_get_buf(0) ~= args.buf then return end
     local line = vim.fn.line "'\""
     if
       line > 1

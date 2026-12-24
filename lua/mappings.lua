@@ -76,7 +76,9 @@ map("n", "'", "<cmd>NvimTreeToggle<CR>", { desc = "toggle nvimtree window" })
 map("n", '"', "<cmd>NvimTreeFocus<CR>", { desc = "toggle focus nvimtree window" })
 
 -- telescope
--- map("n", "<C-p>", "<cmd>Telescope find_files<CR>", { desc = "telescope find files" })
+map("n", "<M-o>", "<cmd>Telescope find_files<CR>", { desc = "telescope open file" })
+map("n", "<M-O>", "<cmd>Telescope oldfiles<CR>", { desc = "telescope open oldfile" })
+
 map("n", "<leader>ff", "<cmd>Telescope find_files<CR>", { desc = "telescope find files" })
 map("n", "<leader>fo", "<cmd>Telescope oldfiles<CR>", { desc = "telescope find oldfiles" })
 map("n", "<leader>fa", "<cmd>Telescope find_files follow=true no_ignore=true hidden=true<CR>", { desc = "telescope find all files" })
@@ -101,7 +103,7 @@ map("n", "<leader>th", function() require("nvchad.themes").open() end, { desc = 
 -- map("n", "<leader>h", function() require("nvchad.term").new { pos = "sp" } end, { desc = "terminal new horizontal term" })
 -- map("n", "<leader>v", function() require("nvchad.term").new { pos = "vsp" } end, { desc = "terminal new vertical term" })
 map({ "n", "t" }, "<A-m>", function() require("nvchad.term").toggle { pos = "float", id = "floatTerm" } end, { desc = "terminal toggle floating term" })
-map({ "n", "t" }, "<A-s>", function() require("nvchad.term").toggle { pos = "sp", id = "htoggleTerm" } end, { desc = "terminal toggleable horizontal term" })
+-- map({ "n", "t" }, "<A-s>", function() require("nvchad.term").toggle { pos = "sp", id = "htoggleTerm" } end, { desc = "terminal toggleable horizontal term" })
 map({ "n", "t" }, "<A-v>", function() require("nvchad.term").toggle { pos = "vsp", id = "vtoggleTerm" } end, { desc = "terminal toggleable vertical term" })
 -- map("t", "<C-x>", "<C-\\><C-N>", { desc = "terminal escape terminal mode" })
 map("t", "<C-c>", "<C-d><cmd>q<CR>", { desc = "terminal close terminal" })
